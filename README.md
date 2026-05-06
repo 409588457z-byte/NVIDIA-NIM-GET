@@ -40,6 +40,16 @@ openclaw-nim-top20.json
 
 It is generated from reachable NIM check results and only keeps exact model IDs that match NVIDIA Build model cards.
 
+## Codex Skill
+
+The project-specific Codex skill used to generate the OpenClaw export is versioned in:
+
+```text
+skills/nim-openclaw-models/
+```
+
+Keep this skill in sync when changing model-selection rules, ranking policy, or the export script.
+
 ## Local Config
 
 Runtime configuration lives under `data/` and is intentionally ignored by Git because it can contain API keys.

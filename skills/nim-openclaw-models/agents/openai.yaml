@@ -1,0 +1,4 @@
+interface:
+  display_name: "NIM OpenClaw Models"
+  short_description: "Generate strict OpenClaw model lists from NVIDIA NIM checks."
+  default_prompt: "Generate an OpenClaw models JSON block from NIM availability results using strict NVIDIA Build model IDs."
