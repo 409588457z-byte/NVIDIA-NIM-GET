@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NIM 模型可访问性监控</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="toolbar">
+        <div>
+          <h1>NIM 模型可访问性监控</h1>
+          <p>面向 NVIDIA NIM，定时发送检测语句，记录完整回复，并在失败或恢复时通知。</p>
+        </div>
+        <div class="actions">
+          <button id="notifyBtn" type="button">启用浏览器通知</button>
+          <button id="runBtn" type="button">立即检测</button>
+          <button id="startBtn" type="button">开始定时</button>
+          <button id="stopBtn" type="button" class="secondary">停止</button>
+        </div>
+      </section>
+
+      <section class="layout">
+        <form id="configForm" class="panel">
+          <label>
+            <span>API 地址</span>
+            <input name="apiBaseUrl" placeholder="https://integrate.api.nvidia.com/v1" />
+          </label>
+          <label>
+            <span>API 密钥</span>
+            <input name="apiKey" type="password" autocomplete="off" />
+          </label>
+          <label>
+            <span>NVIDIA Build 地址</span>
+            <input name="buildCatalogUrl" placeholder="https://build.nvidia.com/models?filters=publisher%3Amistralai&orderBy=dateCreated%3ADESC" />
+          </label>
+          <label>
+            <span>模型列表</span>
+            <textarea name="models" rows="7" placeholder="每行一个模型 ID"></textarea>
+          </label>
+          <div class="row">
+            <button id="fetchModelsBtn" type="button" class="secondary">获取并筛选模型</button>
+            <button id="heartbeatBtn" type="button" class="secondary">心跳检测</button>
+            <button type="submit">保存配置</button>
+          </div>
+          <div id="catalogState" class="note"></div>
+          <div id="heartbeatList" class="model-status-list"></div>
+          <label>
+            <span>排除规则</span>
+            <textarea name="excludePatterns" rows="4" placeholder="deprecated&#10;*embed*&#10;/rerank|asr|tts/i"></textarea>
+          </label>
+          <div class="checks">
+            <label><input name="preferCatalogOrder" type="checkbox" /> 优先使用 Build 目录顺序</label>
+          </div>
+          <label>
+            <span>检测语句</span>
+            <textarea name="prompt" rows="4"></textarea>
+          </label>
+          <label>
+            <span>期望包含文本</span>
+            <input name="expectedText" placeholder="留空表示只要有非空回复就算成功" />
+          </label>
+          <div class="grid">
+            <label>
+              <span>间隔秒数</span>
+              <input name="intervalSeconds" type="number" min="15" />
+            </label>
+            <label>
+              <span>超时秒数</span>
+              <input name="timeoutSeconds" type="number" min="5" />
+            </label>
+            <label>
+              <span>最大回复 token</span>
+              <input name="maxTokens" type="number" min="1" />
+            </label>
+            <label>
+              <span>失败阈值</span>
+              <input name="consecutiveFailureThreshold" type="number" min="1" />
+            </label>
+          </div>
+          <div class="checks">
+            <label><input name="notifyOnFailure" type="checkbox" /> 失败通知</label>
+            <label><input name="notifyOnRecovery" type="checkbox" /> 恢复通知</label>
+            <label><input name="notifyOnEveryFailure" type="checkbox" /> 每次失败都通知</label>
+          </div>
+        </form>
+
+        <section class="panel results">
+          <div class="statusline">
+            <strong id="runState">未运行</strong>
+            <span id="scheduleState"></span>
+          </div>
+          <div class="result-controls">
+            <label>
+              <span>排序</span>
+              <select id="sortMode">
+                <option value="best">状态最好优先</option>
+                <option value="worst">问题最严重优先</option>
+                <option value="latency">延迟最低优先</option>
+                <option value="time">最近检测优先</option>
+                <option value="name">模型名称</option>
+              </select>
+            </label>
+            <label>
+              <span>分组</span>
+              <select id="groupMode">
+                <option value="status">按状态分组</option>
+                <option value="failure">按失败类型分组</option>
+                <option value="publisher">按发布方分组</option>
+                <option value="none">不分组</option>
+              </select>
+            </label>
+          </div>
+          <div id="results"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

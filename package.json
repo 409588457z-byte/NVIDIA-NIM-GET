@@ -1,0 +1,13 @@
+{
+  "name": "fucknim",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NVIDIA NIM model accessibility monitor",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

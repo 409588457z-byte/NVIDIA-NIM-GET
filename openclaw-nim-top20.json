@@ -1,0 +1,84 @@
+{
+  "models": [
+    {
+      "id": "z-ai/glm-5.1",
+      "name": "glm-5.1"
+    },
+    {
+      "id": "qwen/qwen3-coder-480b-a35b-instruct",
+      "name": "qwen3-coder-480b-a35b-instruct"
+    },
+    {
+      "id": "mistralai/mistral-large-3-675b-instruct-2512",
+      "name": "mistral-large-3-675b-instruct-2512"
+    },
+    {
+      "id": "qwen/qwen3.5-397b-a17b",
+      "name": "qwen3.5-397b-a17b"
+    },
+    {
+      "id": "moonshotai/kimi-k2.6",
+      "name": "kimi-k2.6"
+    },
+    {
+      "id": "moonshotai/kimi-k2-instruct",
+      "name": "kimi-k2-instruct"
+    },
+    {
+      "id": "deepseek-ai/deepseek-v4-pro",
+      "name": "deepseek-v4-pro"
+    },
+    {
+      "id": "meta/llama-3.1-405b-instruct",
+      "name": "llama-3.1-405b-instruct"
+    },
+    {
+      "id": "mistralai/mistral-medium-3.5-128b",
+      "name": "mistral-medium-3.5-128b"
+    },
+    {
+      "id": "nvidia/llama-3.3-nemotron-super-49b-v1",
+      "name": "llama-3.3-nemotron-super-49b-v1"
+    },
+    {
+      "id": "mistralai/mistral-nemotron",
+      "name": "mistral-nemotron"
+    },
+    {
+      "id": "mistralai/devstral-2-123b-instruct-2512",
+      "name": "devstral-2-123b-instruct-2512"
+    },
+    {
+      "id": "qwen/qwen3-next-80b-a3b-instruct",
+      "name": "qwen3-next-80b-a3b-instruct"
+    },
+    {
+      "id": "stockmark/stockmark-2-100b-instruct",
+      "name": "stockmark-2-100b-instruct"
+    },
+    {
+      "id": "meta/llama-3.3-70b-instruct",
+      "name": "llama-3.3-70b-instruct"
+    },
+    {
+      "id": "qwen/qwen2.5-coder-32b-instruct",
+      "name": "qwen2.5-coder-32b-instruct"
+    },
+    {
+      "id": "meta/llama-4-maverick-17b-128e-instruct",
+      "name": "llama-4-maverick-17b-128e-instruct"
+    },
+    {
+      "id": "mistralai/mistral-small-4-119b-2603",
+      "name": "mistral-small-4-119b-2603"
+    },
+    {
+      "id": "meta/llama-3.1-70b-instruct",
+      "name": "llama-3.1-70b-instruct"
+    },
+    {
+      "id": "mistralai/mixtral-8x22b-instruct-v0.1",
+      "name": "mixtral-8x22b-instruct-v0.1"
+    }
+  ]
+}
