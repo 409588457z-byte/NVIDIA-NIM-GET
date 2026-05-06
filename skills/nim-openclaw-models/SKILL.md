@@ -50,7 +50,7 @@ python scripts/generate_openclaw_models.py --status-url http://127.0.0.1:3099/ap
 ```
 
 ```powershell
-python scripts/generate_openclaw_models.py --status-json D:\CodexProj\FuckNIM\status.json --no-limit
+python scripts/generate_openclaw_models.py --status-json D:\CodexProj\NVIDIANIM\status.json --no-limit
 ```
 
 The script only ranks models that are actually present in the status data.

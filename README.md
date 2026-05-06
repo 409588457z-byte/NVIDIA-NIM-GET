@@ -1,4 +1,4 @@
-# FuckNIM
+# NVIDIANIM
 
 NVIDIA NIM model accessibility monitor.
 

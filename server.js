@@ -509,7 +509,7 @@ async function fetchBuildCatalogModels(rawUrl) {
     const response = await fetch(url, {
       headers: {
         accept: 'text/html,application/xhtml+xml,application/json',
-        'user-agent': 'FuckNIM/0.1 local model monitor'
+        'user-agent': 'NVIDIANIM/0.1 local model monitor'
       },
       signal: controller.signal
     })

@@ -1,5 +1,5 @@
 {
-  "name": "fucknim",
+  "name": "nvidianim",
   "version": "0.1.0",
   "private": true,
   "description": "NVIDIA NIM model accessibility monitor",
